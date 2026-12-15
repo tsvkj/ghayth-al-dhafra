@@ -42,6 +42,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#why" data-nav-link="why">Why</a>
+        <a href="#prior" data-nav-link="prior">Prior work</a>
         <a href="#sensors" data-nav-link="sensors">Sensors</a>
         <a href="#dashboard" data-nav-link="dashboard">Live demo</a>
         <a href="#system" data-nav-link="system">System</a>
@@ -59,10 +60,11 @@
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <nav class="mobile-menu-links" aria-label="Mobile">
       <a href="#why"><span>Why we built it</span><small>01</small></a>
-      <a href="#sensors"><span>Sensors</span><small>02</small></a>
-      <a href="#dashboard"><span>Live advisory demo</span><small>03</small></a>
-      <a href="#system"><span>How it works</span><small>04</small></a>
-      <a href="#roadmap"><span>Roadmap</span><small>05</small></a>
+      <a href="#prior"><span>Prior work &amp; our gap</span><small>02</small></a>
+      <a href="#sensors"><span>Sensors</span><small>03</small></a>
+      <a href="#dashboard"><span>Live advisory demo</span><small>04</small></a>
+      <a href="#system"><span>How it works</span><small>05</small></a>
+      <a href="#roadmap"><span>Roadmap</span><small>06</small></a>
     </nav>
     <p class="mobile-menu-foot" lang="ar" dir="rtl">نقرأ الحقل، لنحفظ كل قطرة.</p>
   </div>
@@ -263,7 +265,194 @@
     </section>
 
     <!-- ============================================================
-         03 · SENSORS (sticky scrollytelling)
+         03 · PRIOR WORK & OUR GAP
+    ============================================================ -->
+    <section class="prior" id="prior" data-nav="dark" aria-labelledby="prior-title">
+      <div class="prior-glow prior-glow--gold" aria-hidden="true"></div>
+      <div class="prior-glow prior-glow--spring" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="prior-head">
+          <div>
+            <p class="section-kicker section-kicker--light" data-reveal><span class="k-dot"></span>Prior work &amp; our gap</p>
+            <h2 class="section-title" id="prior-title" data-reveal style="--d:.06s">The science is proven.<br>The <span class="mark-underline">decision</span> is missing.</h2>
+          </div>
+          <p class="lead lead--light" data-reveal style="--d:.12s">Smart irrigation is not new. Field trials, reviews and Abu Dhabi groundwater surveys already prove the ingredients work. Each study stops short of one thing: telling a desert grower, at the root zone and in the moment, whether watering now will help the crop or hurt it.</p>
+        </div>
+
+        <!-- A · What came before -->
+        <div class="prior-block-head" data-reveal>
+          <div>
+            <p class="prior-block-kicker"><span>01</span>What came before</p>
+            <h3 class="prior-block-title">Similar studies — and where each one stops</h3>
+          </div>
+          <p class="prior-block-note">Five papers anchor our design. Every one of them leaves a gap we build into the system.</p>
+        </div>
+
+        <ol class="studies">
+          <li class="study" data-reveal style="--study-accent: var(--spring)">
+            <div class="study-top">
+              <span class="study-tag">IoT irrigation · Crete</span>
+              <span class="study-year">2023</span>
+            </div>
+            <h4>Open-source IoT platform for olive groves</h4>
+            <p class="study-cite">Tzerakis, Psarras &amp; Kourgialas · <em>Water</em> 15(9), 1739</p>
+            <p class="study-text">Eight olive parcels in eastern Crete monitored soil moisture, EC and temperature at 30 cm — with weather stations, ESP32 + GSM nodes and an open-source cloud dashboard. Email alerts fire when moisture drops below a soil-specific threshold, and saline water gets its own irrigation rules.</p>
+            <p class="study-gap"><span>What it leaves open</span>The hardware is research-grade: TEROS 12 probes (~USD 200–250 each), weather stations and a GSM/cloud stack. The output is a weekly irrigation dose for Mediterranean olives, not a real-time hold-or-water call for a hyper-arid farm.</p>
+            <a class="study-link" href="https://doi.org/10.3390/w15091739" target="_blank" rel="noopener">
+              <span>Read the study</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.2 5H11v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+
+          <li class="study" data-reveal style="--d:.06s; --study-accent: var(--spring-soft)">
+            <div class="study-top">
+              <span class="study-tag">Review · IoT irrigation</span>
+              <span class="study-year">2020</span>
+            </div>
+            <h4>What IoT irrigation systems actually measure</h4>
+            <p class="study-cite">García, Parra, Jimenez, Lloret &amp; Lorenz · <em>Sensors</em> 20(4), 1042</p>
+            <p class="study-text">This survey screened 283 papers and analysed 178 on smart irrigation. Soil was monitored in more than 85&nbsp;% of the systems that irrigate, yet water conductivity appeared in only 4 of the 89 systems with an irrigation actuator.</p>
+            <p class="study-gap"><span>What it leaves open</span>The field is moisture-first. Salinity is a side metric, so a system can keep watering a dry root zone with water that is adding salt.</p>
+            <a class="study-link" href="https://doi.org/10.3390/s20041042" target="_blank" rel="noopener">
+              <span>Read the study</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.2 5H11v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+
+          <li class="study" data-reveal style="--d:.12s; --study-accent: var(--gold-soft)">
+            <div class="study-top">
+              <span class="study-tag">Sensor calibration · SEN0193</span>
+              <span class="study-year">2025</span>
+            </div>
+            <h4>The case for calibrating our exact probe</h4>
+            <p class="study-cite">Abdelmoneim, Al Kalaany, Khadra, Derardja &amp; Dragonetti · <em>Sensors</em> 25(2), 343</p>
+            <p class="study-text">Twelve SEN0193 forks — the probe we chose — calibrated in silty loam reached R² 0.85–0.87 with an RMSE of 4.5–4.9&nbsp;%. Agreement between sensors weakened above 30&nbsp;% moisture (CV 10–16&nbsp;%), and the authors flag temperature and salinity as factors that shift field accuracy.</p>
+            <p class="study-gap"><span>What it leaves open</span>A calibration is only valid for one soil and one setup. We take the warning seriously: two-point calibration per probe, temperature-compensated TDS, and thresholds presented as tunable rather than absolute.</p>
+            <a class="study-link" href="https://doi.org/10.3390/s25020343" target="_blank" rel="noopener">
+              <span>Read the study</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.2 5H11v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+
+          <li class="study" data-reveal style="--d:.18s; --study-accent: var(--coral)">
+            <div class="study-top">
+              <span class="study-tag">Al Dhafra field site · Abu Dhabi</span>
+              <span class="study-year">2018</span>
+            </div>
+            <h4>Saline groundwater already irrigates Al Dhafra</h4>
+            <p class="study-cite">Al Yamani et al. · <em>Agricultural Water Management</em> 203, 105–114</p>
+            <p class="study-text">At Madinat Zayed in the western desert, Al Ghaf and Al Sidr forests are drip-irrigated with groundwater at about 8–10 dS/m — roughly 60 litres per tree per day — while heat-pulse equipment measured how much water the trees actually use.</p>
+            <p class="study-gap"><span>What it leaves open</span>The evidence comes from research-grade sap-flow gear. A grower deciding whether to open the valve today still has no cheap, root-zone way to see moisture and salinity together.</p>
+            <a class="study-link" href="https://doi.org/10.1016/j.agwat.2018.03.006" target="_blank" rel="noopener">
+              <span>Read the study</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.2 5H11v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+
+          <li class="study" data-reveal style="--d:.24s; --study-accent: var(--coral)">
+            <div class="study-top">
+              <span class="study-tag">Groundwater quality · Abu Dhabi Emirate</span>
+              <span class="study-year">2021</span>
+            </div>
+            <h4>Most Abu Dhabi groundwater is restricted for irrigation</h4>
+            <p class="study-cite">Batarseh et al. · <em>Groundwater for Sustainable Development</em> 14, 100611</p>
+            <p class="study-text">An Irrigation Water Quality Index across the emirate placed 52&nbsp;% of water samples in the “severe restriction” class, with 44&nbsp;% of wells in “high restriction” and none unrestricted.</p>
+            <p class="study-gap"><span>What it leaves open</span>A lab-based index and GIS zoning maps describe the aquifer at emirate scale. They cannot tell a farm what the water at its own root zone needs today.</p>
+            <a class="study-link" href="https://doi.org/10.1016/j.gsd.2021.100611" target="_blank" rel="noopener">
+              <span>Read the study</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.2 5H11v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+        </ol>
+
+        <!-- The gap → our answer -->
+        <div class="gap-bridge" data-reveal>
+          <div class="bridge-side bridge-side--gap">
+            <span class="bridge-label">The gap they share</span>
+            <p>Plenty of data, <strong>little direction</strong>. Prior systems leave salinity out, need research-grade hardware, or report at the wrong scale and time.</p>
+          </div>
+          <span class="bridge-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="bridge-side bridge-side--ours">
+            <span class="bridge-label">What we built instead</span>
+            <p>A root-zone loop tuned for Al Dhafra: <strong>read moisture, correct salinity to 25&nbsp;°C, act on salinity first</strong>, and return one plain next step.</p>
+          </div>
+        </div>
+
+        <!-- B · What we do differently -->
+        <div class="prior-ours" id="prior-ours">
+          <div class="prior-block-head" data-reveal>
+            <div>
+              <p class="prior-block-kicker prior-block-kicker--ours"><span>02</span>What we do differently</p>
+              <h3 class="prior-block-title">How Ghayth Al Dhafra closes the gap</h3>
+            </div>
+            <p class="prior-block-note">Proven ingredients, reordered around salinity and the grower’s next action.</p>
+          </div>
+
+          <div class="leaps">
+            <article class="leap leap--coral" data-reveal>
+              <div class="leap-top">
+                <span class="leap-num">01</span>
+                <span class="leap-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28"><path d="M14 3.8l8 3.2v6c0 4.7-3.3 7.7-8 9.2-4.7-1.5-8-4.5-8-9.2V7l8-3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 9.2c1.8 2.3 2.9 3.6 2.9 5.1a2.9 2.9 0 0 1-5.8 0c0-1.5 1.1-2.8 2.9-5.1Z" fill="currentColor"/></svg>
+                </span>
+              </div>
+              <h4>Salinity decides first</h4>
+              <p>Moisture tells us whether the soil is thirsty; salinity tells us whether water can help. Temperature-corrected TDS is checked first — above 800&nbsp;ppm the advisory is <strong>hold</strong>, even when moisture is low and the pump would otherwise run.</p>
+              <p class="leap-chip"><span class="leap-chip-dot" aria-hidden="true"></span>TDS₂₅ &gt; 800 ppm → hold · pump blocked</p>
+            </article>
+
+            <article class="leap leap--aqua" data-reveal style="--d:.07s">
+              <div class="leap-top">
+                <span class="leap-num">02</span>
+                <span class="leap-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28"><path d="M11 17.2V7.4a2.4 2.4 0 1 1 4.8 0v9.8a4.6 4.6 0 1 1-4.8 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.4 11.2v7.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="13.4" cy="20.4" r="1.6" fill="currentColor"/><path d="M19.2 8.6l1.9 1.9 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+              <h4>Corrected before it is compared</h4>
+              <p>Warm water conducts more, so the same sample reads saltier at 2&nbsp;p.m. than at dawn. The DS18B20 logs water temperature, and every TDS reading is normalised to 25&nbsp;°C before it meets a threshold.</p>
+              <p class="leap-chip"><span class="leap-chip-dot" aria-hidden="true"></span>TDS₂₅ = TDS ÷ [1 + 0.02 × (T − 25)]</p>
+            </article>
+
+            <article class="leap leap--gold" data-reveal style="--d:.14s">
+              <div class="leap-top">
+                <span class="leap-num">03</span>
+                <span class="leap-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28"><path d="M4.6 13.6V6.4c0-1 .8-1.8 1.8-1.8h7.2c.5 0 .9.2 1.2.5l7.8 7.8c.7.7.7 1.8 0 2.5l-7.2 7.2c-.7.7-1.8.7-2.5 0l-7.8-7.8a1.8 1.8 0 0 1-.5-1.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.4" cy="9.4" r="1.5" fill="currentColor"/></svg>
+                </span>
+              </div>
+              <h4>Built from parts a grower can afford</h4>
+              <p>No research-grade probe, weather station or mobile-data contract for the core loop: SEN0193, SEN0244, DS18B20 and an ESP32 on Wi-Fi. SEN0193 costs about USD&nbsp;8–10, against roughly USD&nbsp;200–250 for a TEROS&nbsp;12.</p>
+              <p class="leap-chip"><span class="leap-chip-dot" aria-hidden="true"></span>SEN0193 + SEN0244 + DS18B20 + ESP32</p>
+            </article>
+
+            <article class="leap leap--paper" data-reveal style="--d:.21s">
+              <div class="leap-top">
+                <span class="leap-num">04</span>
+                <span class="leap-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28"><path d="M14 3.8l10.2 10.2L14 24.2 3.8 14 14 3.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.6 14.2l3.1 3.2 5.8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+              <h4>A decision, not another dashboard</h4>
+              <p>The three readings collapse into four plain actions — irrigate, monitor, rest or hold — with a relay guard that keeps the pump off while salinity is high. Charts and history stay; guesswork goes.</p>
+              <p class="leap-chip"><span class="leap-chip-dot" aria-hidden="true"></span>Irrigate · Monitor · Rest · Hold</p>
+            </article>
+          </div>
+
+          <p class="prior-cta" data-reveal>
+            <a class="btn-text btn-text--light" href="#dashboard">
+              <span>See the salinity-first logic run in the live demo</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 · SENSORS (sticky scrollytelling)
     ============================================================ -->
     <section class="sensors" id="sensors" data-nav="dark" aria-labelledby="sensors-title">
       <div class="sensors-pin">
@@ -409,7 +598,7 @@
     </section>
 
     <!-- ============================================================
-         04 · LIVE ADVISORY DEMO
+         05 · LIVE ADVISORY DEMO
     ============================================================ -->
     <section class="lab" id="dashboard" data-nav="light" aria-labelledby="lab-title">
       <div class="container">
@@ -574,7 +763,7 @@
     </section>
 
     <!-- ============================================================
-         05 · SYSTEM
+         06 · SYSTEM
     ============================================================ -->
     <section class="system" id="system" data-nav="dark" aria-labelledby="system-title">
       <div class="system-glow" aria-hidden="true"></div>
@@ -658,7 +847,7 @@
     </section>
 
     <!-- ============================================================
-         06 · ROADMAP
+         07 · ROADMAP
     ============================================================ -->
     <section class="roadmap" id="roadmap" data-nav="light" aria-labelledby="roadmap-title">
       <div class="container">
@@ -724,7 +913,7 @@
     </section>
 
     <!-- ============================================================
-         07 · CLOSING
+         08 · CLOSING
     ============================================================ -->
     <section class="closing" id="closing" data-nav="dark" aria-labelledby="closing-title">
       <div class="closing-bg" aria-hidden="true">
