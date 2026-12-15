@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghayth Al Dhafra — Smart Agricultural Monitoring</title>
+  <meta name="description" content="Ghayth Al Dhafra reads soil moisture, water salinity and temperature at the root zone, then turns them into clear irrigation decisions for farms in Al Dhafra.">
+  <meta name="theme-color" content="#061611">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/bricolage.css">
+  <link rel="stylesheet" href="assets/fonts/manrope.css">
+  <link rel="stylesheet" href="assets/fonts/plex-ar.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="cursor-aura" aria-hidden="true"></div>
+
+  <aside class="scroll-rail" aria-hidden="true">
+    <span class="rail-label">Field reading</span>
+    <div class="rail-track">
+      <span class="rail-fill"></span>
+      <span class="rail-drop"></span>
+    </div>
+    <span class="rail-num">00</span>
+  </aside>
+
+  <header class="site-header" id="siteHeader" data-theme="dark">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Ghayth Al Dhafra, back to top">
+        <svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="18.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="86 30" transform="rotate(-62 22 22)"/>
+          <path d="M22 11.6c4.7 5.9 7.6 9.6 7.6 13.6a7.6 7.6 0 0 1-15.2 0c0-4 2.9-7.7 7.6-13.6Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-en">Ghayth Al Dhafra</span>
+          <span class="brand-ar" lang="ar" dir="rtl">غيث الظفرة</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#why" data-nav-link="why">Why</a>
+        <a href="#sensors" data-nav-link="sensors">Sensors</a>
+        <a href="#dashboard" data-nav-link="dashboard">Live demo</a>
+        <a href="#system" data-nav-link="system">System</a>
+        <a href="#roadmap" data-nav-link="roadmap">Roadmap</a>
+      </nav>
+
+      <a href="#dashboard" class="btn btn-nav">Try the dashboard</a>
+
+      <button class="menu-toggle" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu-links" aria-label="Mobile">
+      <a href="#why"><span>Why we built it</span><small>01</small></a>
+      <a href="#sensors"><span>Sensors</span><small>02</small></a>
+      <a href="#dashboard"><span>Live advisory demo</span><small>03</small></a>
+      <a href="#system"><span>How it works</span><small>04</small></a>
+      <a href="#roadmap"><span>Roadmap</span><small>05</small></a>
+    </nav>
+    <p class="mobile-menu-foot" lang="ar" dir="rtl">نقرأ الحقل، لنحفظ كل قطرة.</p>
+  </div>
+
+  <main id="main">
+
+    <!-- ============================================================
+         01 · HERO
+    ============================================================ -->
+    <section class="hero" id="top" data-nav="dark" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-glow hero-glow--spring"></div>
+        <div class="hero-glow hero-glow--dawn"></div>
+        <svg class="hero-contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M-80,210 C180,120 360,270 600,208 C860,140 1010,262 1230,196 C1340,164 1420,172 1520,140"/>
+            <path d="M-80,262 C170,178 380,318 610,256 C870,190 1030,308 1240,250 C1350,220 1440,222 1520,196"/>
+            <path d="M-80,318 C160,242 400,368 630,310 C880,250 1050,360 1250,306 C1360,278 1450,276 1520,252"/>
+            <path d="M-80,642 C150,590 350,708 610,650 C870,590 1040,700 1260,640 C1370,610 1450,610 1520,584"/>
+            <path d="M-80,700 C160,652 370,762 630,704 C890,646 1050,752 1270,696 C1380,668 1460,664 1520,640"/>
+            <path d="M-80,760 C170,716 400,818 650,760 C900,702 1070,806 1290,752 C1400,724 1470,720 1520,700"/>
+            <path d="M-80,822 C180,780 420,872 670,818 C920,764 1090,860 1310,808 C1410,784 1480,782 1520,766"/>
+          </g>
+        </svg>
+        <div class="hero-dust" id="heroDust"></div>
+        <div class="hero-grain"></div>
+      </div>
+
+      <div class="hero-inner container">
+        <div class="hero-copy">
+          <p class="hero-kicker">
+            <span class="pulse-dot"></span>
+            <span>Prototype 01 · Al Dhafra, Abu Dhabi</span>
+          </p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="line"><span>The desert</span></span>
+            <span class="line"><span>tells you</span></span>
+            <span class="line"><span>what it needs<i class="drop-period" aria-hidden="true"></i></span></span>
+          </h1>
+          <p class="hero-lead">Ghayth Al Dhafra is a smart monitoring and irrigation advisory system for desert farms. Three sensors read the soil, the water and the heat. An ESP32 sends what it learns, and the dashboard turns it into a clear next step.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary magnetic" href="#dashboard">
+              <span>See the system think</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v12M5 10.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn-text" href="#sensors">
+              <span>Meet the three sensors</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <dl class="hero-meta">
+            <div><dt>Controller</dt><dd>ESP32 · Wi-Fi</dd></div>
+            <div><dt>TDS range</dt><dd>0–1000 ppm</dd></div>
+            <div><dt>Temp accuracy</dt><dd>±0.5 °C</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="field-lens" id="fieldLens">
+            <div class="lens-orbit lens-orbit--outer" aria-hidden="true"></div>
+            <div class="lens-orbit lens-orbit--mid" aria-hidden="true"></div>
+            <div class="lens-ticks" aria-hidden="true"></div>
+
+            <div class="lens-frame">
+              <img src="assets/img/hero-field.jpg" width="1400" height="1400" alt="Aerial view of a vast date palm plantation in ordered rows" fetchpriority="high">
+              <div class="lens-grade" aria-hidden="true"></div>
+              <div class="lens-vignette" aria-hidden="true"></div>
+              <div class="lens-shine" aria-hidden="true"></div>
+              <div class="lens-scan" aria-hidden="true"></div>
+
+              <div class="lens-hud lens-hud--top">
+                <span class="live-dot"></span>
+                <span>Field 01 · live</span>
+              </div>
+
+              <div class="lens-hud lens-hud--bottom">
+                <div class="lens-readout">
+                  <span>Soil moisture</span>
+                  <strong><span data-bind="moist">38</span><small>%</small></strong>
+                </div>
+                <div class="lens-readout">
+                  <span>Salinity</span>
+                  <strong><span data-bind="tds">620</span><small>ppm</small></strong>
+                </div>
+                <div class="lens-readout">
+                  <span>Water temp</span>
+                  <strong><span data-bind="temp">33.0</span><small>°C</small></strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="satellite satellite--moisture" aria-hidden="true">
+              <span class="sat-dot"></span>
+              <span class="sat-text"><strong>SEN0193</strong><small>Soil moisture</small></span>
+            </div>
+            <div class="satellite satellite--tds" aria-hidden="true">
+              <span class="sat-dot"></span>
+              <span class="sat-text"><strong>SEN0244</strong><small>Dissolved salts</small></span>
+            </div>
+            <div class="satellite satellite--temp" aria-hidden="true">
+              <span class="sat-dot"></span>
+              <span class="sat-text"><strong>DS18B20</strong><small>Temperature</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#why" aria-label="Scroll to discover why we built Ghayth Al Dhafra">
+        <span class="scroll-drop" aria-hidden="true"></span>
+        <span>Scroll to irrigate</span>
+      </a>
+
+      <div class="dune dune--bottom" style="--dune-color: var(--sand)" aria-hidden="true">
+        <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+          <path class="dune-back" d="M0,62 C190,118 340,18 580,42 C830,68 940,126 1160,94 C1300,74 1370,50 1440,62 L1440,130 L0,130 Z"/>
+          <path class="dune-front" d="M0,90 C180,58 320,114 540,86 C760,58 900,124 1110,106 C1260,94 1360,64 1440,80 L1440,130 L0,130 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 · WHY
+    ============================================================ -->
+    <section class="why" id="why" data-nav="light" aria-labelledby="why-title">
+      <div class="container">
+        <div class="why-grid">
+          <div class="why-copy">
+            <p class="section-kicker" data-reveal><span class="k-dot"></span>Why we built it</p>
+            <h2 class="section-title" id="why-title" data-reveal style="--d:.06s">In Al Dhafra, water is never wasted. It is <span class="mark-underline">decided</span>.</h2>
+            <p class="lead" data-reveal style="--d:.12s">Heat, salt and dry soil arrive together. By the time stress shows in the leaves, the day's water is already spent. We read the field earlier, at the root zone, where the decision is still cheap to make.</p>
+          </div>
+
+          <div class="zone-visual tilt" data-tilt data-reveal style="--d:.15s">
+            <div class="zone-frame tiltable">
+              <img src="assets/img/root-zone.jpg" width="1100" height="1367" loading="lazy" alt="Close view of fine plant roots threading through layers of red-brown soil">
+              <div class="zone-shade" aria-hidden="true"></div>
+              <div class="zone-glare" aria-hidden="true"></div>
+
+              <div class="zone-head">
+                <span class="zone-title">Root zone cutaway</span>
+                <span class="zone-live"><span class="live-dot"></span>mirrors the demo</span>
+              </div>
+
+              <div class="zone-ruler" aria-hidden="true">
+                <span>0 cm</span><span>30 cm</span><span>60 cm</span>
+              </div>
+
+              <div class="zone-pin zone-pin--moist">
+                <span class="pin-dot"></span>
+                <span class="pin-line" aria-hidden="true"></span>
+                <span class="pin-card"><small>Moisture · SEN0193</small><strong><span data-bind="moist">38</span>%</strong></span>
+              </div>
+              <div class="zone-pin zone-pin--tds">
+                <span class="pin-dot"></span>
+                <span class="pin-line" aria-hidden="true"></span>
+                <span class="pin-card"><small>Salinity · SEN0244</small><strong><span data-bind="tds">620</span> ppm</strong></span>
+              </div>
+              <div class="zone-pin zone-pin--temp">
+                <span class="pin-dot"></span>
+                <span class="pin-line" aria-hidden="true"></span>
+                <span class="pin-card"><small>Temp · DS18B20</small><strong><span data-bind="temp">33.0</span> °C</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="facts">
+          <article class="fact" data-reveal>
+            <span class="fact-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4.5c5 6.3 8.2 10.2 8.2 14.5a8.2 8.2 0 0 1-16.4 0c0-4.3 3.2-8.2 8.2-14.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12.3 19.5c.4 2.3 2 3.8 4.4 4.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Water scarcity</h3>
+            <p>Every litre is pumped, paid for and precious. Irrigating on a hunch spends it twice: once on the pump, once on the crop it fails to save.</p>
+          </article>
+          <article class="fact" data-reveal style="--d:.08s">
+            <span class="fact-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M5 22c3.4-7 7.6-10.5 11-10.5S23.6 15 27 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 22h22M9 22v4M13.5 22v6M18.5 22v6M23 22v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 4.5v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Moisture imbalance</h3>
+            <p>Too little water stresses roots. Too much washes nutrients past them and drowns the soil. The useful window sits between the two.</p>
+          </article>
+          <article class="fact" data-reveal style="--d:.16s">
+            <span class="fact-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4l10 5.5v9.8c0 4.6-4.2 7.3-10 8.7-5.8-1.4-10-4.1-10-8.7V9.5L16 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12.5" cy="13.5" r="1.1" fill="currentColor"/><circle cx="19.5" cy="13.5" r="1.1" fill="currentColor"/><circle cx="16" cy="20" r="1.1" fill="currentColor"/><path d="M12.5 13.5L16 20l3.5-6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Soil salinity</h3>
+            <p>As water evaporates, dissolved salts concentrate around the roots. The water can look clean and still push the electrical conductivity too high.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="dune dune--bottom" style="--dune-color: var(--ink-2)" aria-hidden="true">
+        <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+          <path class="dune-back" d="M0,66 C210,116 350,28 590,48 C840,70 950,124 1160,98 C1300,80 1370,54 1440,66 L1440,130 L0,130 Z"/>
+          <path class="dune-front" d="M0,92 C180,62 320,112 540,88 C760,62 900,122 1110,108 C1260,98 1360,68 1440,82 L1440,130 L0,130 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 · SENSORS (sticky scrollytelling)
+    ============================================================ -->
+    <section class="sensors" id="sensors" data-nav="dark" aria-labelledby="sensors-title">
+      <div class="sensors-pin">
+        <div class="sensors-glow" aria-hidden="true"></div>
+        <div class="container sensors-layout">
+          <aside class="sensors-intro">
+            <p class="section-kicker section-kicker--light"><span class="k-dot"></span>Three senses, one field</p>
+            <h2 class="section-title" id="sensors-title">It feels what the leaves can't.</h2>
+            <p class="lead lead--light">Each probe answers one question. Together they tell the difference between soil that is thirsty and water that is too salty to give.</p>
+
+            <div class="sensor-tabs" role="group" aria-label="Choose a sensor">
+              <button class="sensor-tab is-active" type="button" data-sensor="0" aria-pressed="true">
+                <span class="tab-num">01</span>
+                <span class="tab-body"><strong>Soil moisture</strong><small>Capacitive · SEN0193</small></span>
+                <span class="tab-bar" aria-hidden="true"></span>
+              </button>
+              <button class="sensor-tab" type="button" data-sensor="1" aria-pressed="false">
+                <span class="tab-num">02</span>
+                <span class="tab-body"><strong>Total dissolved solids</strong><small>Analog TDS · SEN0244</small></span>
+                <span class="tab-bar" aria-hidden="true"></span>
+              </button>
+              <button class="sensor-tab" type="button" data-sensor="2" aria-pressed="false">
+                <span class="tab-num">03</span>
+                <span class="tab-body"><strong>Temperature</strong><small>Waterproof probe · DS18B20</small></span>
+                <span class="tab-bar" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="sensor-hint"><span class="hint-line" aria-hidden="true"></span>Scroll or pick a sensor</p>
+          </aside>
+
+          <div class="sensor-stage">
+            <!-- 01 · Soil moisture -->
+            <article class="sensor-panel is-active" data-panel="0" data-accent="aqua" aria-label="Soil moisture sensor">
+              <div class="sensor-visual tilt" data-tilt>
+                <div class="sensor-plate-wrap tiltable">
+                  <div class="sensor-plate" style="--plate-a:#D9F2E6; --plate-b:#B8E1D2; --v:38%">
+                  <span class="plate-grid" aria-hidden="true"></span>
+                  <span class="plate-label">SEN0193 · Capacitive v1.2</span>
+                  <span class="plate-ring" aria-hidden="true"></span>
+                  <img class="sensor-photo sensor-photo--moisture" src="assets/img/sensor-moisture.png" width="900" height="721" loading="lazy" alt="DFRobot SEN0193 capacitive soil moisture sensor: a black circuit board with a long fork-shaped probe">
+                  <div class="sensor-measure">
+                    <span class="measure-label">Calibrated moisture</span>
+                    <div class="measure-value">38<small>%</small></div>
+                    <div class="measure-bar"><span></span></div>
+                  </div>
+                  <div class="sensor-glare" aria-hidden="true"></div>
+                  </div>
+                  <div class="sensor-callout sensor-callout--a" aria-hidden="true"><small>Raw ADC</small><strong>0–4095</strong></div>
+                  <div class="sensor-callout sensor-callout--b" aria-hidden="true"><small>Calibrate</small><strong>dry air 0% → water 100%</strong></div>
+                </div>
+              </div>
+              <div class="sensor-info">
+                <span class="sensor-tag">Capacitive Soil Moisture Sensor v1.2</span>
+                <h3>Knows thirst before the leaves do.</h3>
+                <p>This corrosion-resistant fork reads the soil's dielectric effect. As water replaces air between the particles, capacitance rises and the analog reading falls. No exposed electrodes to rust away in salty ground.</p>
+                <dl class="spec-grid">
+                  <div><dt>Measures</dt><dd>Water in soil, through capacitance</dd></div>
+                  <div><dt>Raw signal</dt><dd>Analog voltage → ESP32 ADC, 0–4095</dd></div>
+                  <div><dt>Unit</dt><dd>% moisture, after two-point calibration</dd></div>
+                  <div><dt>Calibration</dt><dd>0% in dry air · 100% in a glass of water</dd></div>
+                </dl>
+                <p class="sensor-note">Lower raw values mean wetter soil. Keep the board above the soil line; only the fork goes in.</p>
+              </div>
+            </article>
+
+            <!-- 02 · TDS -->
+            <article class="sensor-panel" data-panel="1" data-accent="gold" aria-label="TDS sensor">
+              <div class="sensor-visual tilt" data-tilt>
+                <div class="sensor-plate-wrap tiltable">
+                  <div class="sensor-plate" style="--plate-a:#F4E4C8; --plate-b:#E6C99B; --v:62%">
+                  <span class="plate-grid" aria-hidden="true"></span>
+                  <span class="plate-label">SEN0244 · TDS Meter V1.0</span>
+                  <span class="plate-ring" aria-hidden="true"></span>
+                  <img class="sensor-photo sensor-photo--tds" src="assets/img/sensor-tds.png" width="900" height="631" loading="lazy" alt="DFRobot SEN0244 Gravity analog TDS sensor: black signal board, multi-coloured jumper cable and black two-electrode probe">
+                  <div class="sensor-measure">
+                    <span class="measure-label">Compensated TDS</span>
+                    <div class="measure-value">620<small>ppm</small></div>
+                    <div class="measure-bar"><span></span><i class="measure-threshold" aria-hidden="true"></i></div>
+                  </div>
+                  <div class="sensor-glare" aria-hidden="true"></div>
+                  </div>
+                  <div class="sensor-callout sensor-callout--a" aria-hidden="true"><small>Range</small><strong>0–1000 ppm</strong></div>
+                  <div class="sensor-callout sensor-callout--b" aria-hidden="true"><small>Hold above</small><strong>800 ppm</strong></div>
+                </div>
+              </div>
+              <div class="sensor-info">
+                <span class="sensor-tag">Gravity Analog TDS Sensor / Meter · SEN0244</span>
+                <h3>Tastes the salt before the roots do.</h3>
+                <p>Dissolved salts carry electric current. The TDS probe measures that conductivity and the board converts it into parts per million, giving the pump a salinity check before any water is released.</p>
+                <dl class="spec-grid">
+                  <div><dt>Measures</dt><dd>Total dissolved solids, mostly salts, via EC</dd></div>
+                  <div><dt>Range</dt><dd>0–1000 ppm, roughly µS/cm × 0.5</dd></div>
+                  <div><dt>Unit</dt><dd>ppm, the same as mg/L</dd></div>
+                  <div><dt>Read with</dt><dd>Water temperature, to compensate EC</dd></div>
+                </dl>
+                <p class="sensor-note">Drinking water is usually under 500 ppm. Above your salinity threshold, the system flags a hold instead of watering.</p>
+              </div>
+            </article>
+
+            <!-- 03 · Temperature -->
+            <article class="sensor-panel" data-panel="2" data-accent="coral" aria-label="Temperature sensor">
+              <div class="sensor-visual tilt" data-tilt>
+                <div class="sensor-plate-wrap tiltable">
+                  <div class="sensor-plate" style="--plate-a:#F5DDD2; --plate-b:#EBC0AC; --v:54%">
+                  <span class="plate-grid" aria-hidden="true"></span>
+                  <span class="plate-label">DS18B20 · Waterproof probe</span>
+                  <span class="plate-ring" aria-hidden="true"></span>
+                  <img class="sensor-photo sensor-photo--temp" src="assets/img/sensor-temp.png" width="900" height="669" loading="lazy" alt="Waterproof DS18B20 temperature probe: stainless steel sensor capsule on a coiled black cable with three wire tails">
+                  <div class="sensor-measure">
+                    <span class="measure-label">Water temperature</span>
+                    <div class="measure-value">33.0<small>°C</small></div>
+                    <div class="measure-bar"><span></span></div>
+                  </div>
+                  <div class="sensor-glare" aria-hidden="true"></div>
+                  </div>
+                  <div class="sensor-callout sensor-callout--a" aria-hidden="true"><small>Accuracy</small><strong>±0.5 °C</strong></div>
+                  <div class="sensor-callout sensor-callout--b" aria-hidden="true"><small>Output</small><strong>direct digital · 1-Wire</strong></div>
+                </div>
+              </div>
+              <div class="sensor-info">
+                <span class="sensor-tag">Waterproof DS18B20 Temperature Probe</span>
+                <h3>Keeps conductivity honest.</h3>
+                <p>Conductivity rises as water warms, so a hot afternoon can make the same water read saltier than it really is. The DS18B20 logs temperature and lets the system correct TDS back to a 25 °C reference before comparing it with your threshold.</p>
+                <dl class="spec-grid">
+                  <div><dt>Measures</dt><dd>Temperature of the water or soil it touches</dd></div>
+                  <div><dt>Output</dt><dd>Direct digital reading over 1-Wire</dd></div>
+                  <div><dt>Accuracy</dt><dd>±0.5&nbsp;°C, from −10 to +85&nbsp;°C</dd></div>
+                  <div><dt>Role</dt><dd>Temperature-compensates the TDS reading</dd></div>
+                </dl>
+                <p class="sensor-note">This is where the prototype begins: the DS18B20 on hand already logs conditions while moisture and TDS hardware comes online.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="dune dune--bottom" style="--dune-color: var(--sand)" aria-hidden="true">
+        <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+          <path class="dune-back" d="M0,64 C210,116 350,26 590,46 C840,68 950,124 1160,96 C1300,78 1370,52 1440,64 L1440,130 L0,130 Z"/>
+          <path class="dune-front" d="M0,90 C180,60 320,112 540,86 C760,60 900,122 1110,108 C1260,96 1360,66 1440,80 L1440,130 L0,130 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 · LIVE ADVISORY DEMO
+    ============================================================ -->
+    <section class="lab" id="dashboard" data-nav="light" aria-labelledby="lab-title">
+      <div class="container">
+        <div class="lab-head">
+          <div>
+            <p class="section-kicker" data-reveal><span class="k-dot"></span>Live advisory, simulated here</p>
+            <h2 class="section-title" id="lab-title" data-reveal style="--d:.06s">From numbers to a next step.</h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.12s">Move the sliders or choose a scenario. Watch the readings, the trend and the irrigation advice change together, the same way the dashboard is meant to think in the field.</p>
+        </div>
+
+        <div class="dashboard-wrap" data-reveal style="--d:.1s">
+          <div class="dash" id="dash">
+            <div class="dash-top">
+              <div class="dash-id">
+                <span class="dash-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="42 18" transform="rotate(-60 12 12)"/><path d="M12 6.4c2.8 3.5 4.5 5.6 4.5 7.8a4.5 4.5 0 0 1-9 0c0-2.2 1.7-4.3 4.5-7.8Z" fill="currentColor"/></svg>
+                </span>
+                <strong>Ghayth live</strong>
+                <span class="dash-divider" aria-hidden="true"></span>
+                <span>Field 01 · Al Dhafra</span>
+              </div>
+              <div class="dash-status">
+                <span class="status-dot"></span>
+                <span>ESP32 online</span>
+                <span class="dash-mode">interactive model</span>
+              </div>
+            </div>
+
+            <div class="dash-body">
+              <div class="dash-main">
+                <div class="metric-row">
+                  <article class="metric metric--moist">
+                    <div class="metric-head"><span>Soil moisture</span><span class="metric-chip" id="chipMoist">in range</span></div>
+                    <div class="metric-value"><span id="mMoist">38</span><small>%</small></div>
+                    <p class="metric-sub">Calibrated · SEN0193</p>
+                    <svg class="spark" id="sparkMoist" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  </article>
+                  <article class="metric metric--tds">
+                    <div class="metric-head"><span>Salinity · TDS</span><span class="metric-chip" id="chipTds">under 800</span></div>
+                    <div class="metric-value"><span id="mTds">620</span><small>ppm</small></div>
+                    <p class="metric-sub" id="subTds">at 25 °C · from 719 ppm raw</p>
+                    <svg class="spark" id="sparkTds" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  </article>
+                  <article class="metric metric--temp">
+                    <div class="metric-head"><span>Water temperature</span><span class="metric-chip" id="chipTemp">normal</span></div>
+                    <div class="metric-value"><span id="mTemp">33.0</span><small>°C</small></div>
+                    <p class="metric-sub">Live probe · DS18B20</p>
+                    <svg class="spark" id="sparkTemp" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  </article>
+                </div>
+
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-title">Soil moisture trend</span><span class="chart-sub">Last 12 hours · %</span></div>
+                    <div class="chart-legend"><span class="legend-solid" aria-hidden="true"></span>Actual<span class="legend-dash" aria-hidden="true"></span>Trigger 30%</div>
+                  </div>
+                  <svg class="chart" id="moistChart" viewBox="0 0 640 186" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Soil moisture over the last 12 hours, ending at the current reading">
+                    <defs>
+                      <linearGradient id="moistAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#62EBC6" stop-opacity=".34"/>
+                        <stop offset="100%" stop-color="#62EBC6" stop-opacity="0"/>
+                      </linearGradient>
+                      <filter id="lineGlow" x="-20%" y="-60%" width="140%" height="220%">
+                        <feGaussianBlur stdDeviation="4" result="blur"/>
+                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                      </filter>
+                    </defs>
+                    <g class="chart-grid" aria-hidden="true">
+                      <line x1="44" y1="18" x2="626" y2="18"/><line x1="44" y1="78" x2="626" y2="78"/>
+                      <line x1="44" y1="118" x2="626" y2="118"/><line x1="44" y1="158" x2="626" y2="158"/>
+                      <text x="34" y="22">80</text><text x="34" y="82">50</text><text x="34" y="122">30</text><text x="34" y="162">10</text>
+                    </g>
+                    <line class="chart-threshold" x1="44" y1="118" x2="626" y2="118" aria-hidden="true"/>
+                    <path class="chart-area" id="moistArea" fill="url(#moistAreaGrad)" d=""/>
+                    <path class="chart-line" id="moistLine" d=""/>
+                    <circle class="chart-dot-halo" id="moistHalo" r="11" cx="626" cy="102"/>
+                    <circle class="chart-dot" id="moistDot" r="5" cx="626" cy="102"/>
+                  </svg>
+                  <div class="chart-axis" aria-hidden="true"><span>−12 h</span><span>−9 h</span><span>−6 h</span><span>−3 h</span><span>now</span></div>
+                </div>
+              </div>
+
+              <aside class="advisory" id="advisory" data-state="monitor" aria-live="polite">
+                <div class="adv-top">
+                  <span class="adv-label">Irrigation advisory</span>
+                  <span class="adv-badge" id="advBadge">In range</span>
+                </div>
+                <div class="adv-icon" id="advIcon" aria-hidden="true"></div>
+                <h3 id="advTitle">Keep watching</h3>
+                <p class="adv-text" id="advText">Moisture is in the working band and the water is safe. Recheck in two hours; the next dry-down decides the next irrigation.</p>
+
+                <div class="adv-pump" id="advPump">
+                  <div>
+                    <span>Relay · pump</span>
+                    <strong id="pumpState">Off · standing by</strong>
+                  </div>
+                  <div class="pump-dial" aria-hidden="true">
+                    <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="3"/><circle class="pump-arc" cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 120" transform="rotate(-90 22 22)"/></svg>
+                    <span class="pump-drop"></span>
+                  </div>
+                </div>
+
+                <ul class="adv-reasons" id="advReasons"></ul>
+
+                <div class="thresholds">
+                  <div class="th">
+                    <div class="th-head"><span>Trigger below 30%</span><strong id="thMoistVal">38%</strong></div>
+                    <div class="th-bar"><span id="thMoistBar"></span><i style="left:28.6%" aria-hidden="true"></i></div>
+                  </div>
+                  <div class="th">
+                    <div class="th-head"><span>Hold above 800 ppm</span><strong id="thTdsVal">620 ppm</strong></div>
+                    <div class="th-bar th-bar--warm"><span id="thTdsBar"></span><i style="left:77.8%" aria-hidden="true"></i></div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+
+            <div class="dash-controls">
+              <div class="controls-head">
+                <div class="controls-title-wrap">
+                  <span class="controls-title">Simulate the field</span>
+                  <span class="controls-sub">Drag a value or jump to a scenario</span>
+                </div>
+                <div class="presets" role="group" aria-label="Scenario presets">
+                  <button class="preset is-active" type="button" data-preset="balanced" aria-pressed="true">Balanced</button>
+                  <button class="preset" type="button" data-preset="dry" aria-pressed="false">Dry spell</button>
+                  <button class="preset" type="button" data-preset="salty" aria-pressed="false">Salty water</button>
+                  <button class="preset" type="button" data-preset="rain" aria-pressed="false">After rain</button>
+                </div>
+              </div>
+              <div class="sliders">
+                <label class="slider slider--moist" for="inMoist">
+                  <span class="slider-head"><span>Soil moisture</span><output id="outMoist" for="inMoist">38%</output></span>
+                  <input type="range" id="inMoist" min="10" max="80" step="1" value="38">
+                  <span class="slider-range" aria-hidden="true"><span>10%</span><span>80%</span></span>
+                </label>
+                <label class="slider slider--tds" for="inTds">
+                  <span class="slider-head"><span>TDS probe reading · raw</span><output id="outTds" for="inTds">719 ppm</output></span>
+                  <input type="range" id="inTds" min="100" max="1000" step="1" value="719">
+                  <span class="slider-range" aria-hidden="true"><span>100</span><span>1000 ppm</span></span>
+                </label>
+                <label class="slider slider--temp" for="inTemp">
+                  <span class="slider-head"><span>Water temperature</span><output id="outTemp" for="inTemp">33.0 °C</output></span>
+                  <input type="range" id="inTemp" min="15" max="45" step="0.5" value="33">
+                  <span class="slider-range" aria-hidden="true"><span>15 °C</span><span>45 °C</span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <p class="dash-footnote">A working model of the advisory, not live field data. Thresholds are illustrative and will be tuned per crop, soil and water source. <span>Temperature compensation: TDS₂₅ = TDS ÷ [1 + 0.02 × (T − 25)].</span></p>
+        </div>
+      </div>
+
+      <div class="dune dune--bottom" style="--dune-color: var(--ink-2)" aria-hidden="true">
+        <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+          <path class="dune-back" d="M0,66 C210,116 350,28 590,48 C840,70 950,124 1160,98 C1300,80 1370,54 1440,66 L1440,130 L0,130 Z"/>
+          <path class="dune-front" d="M0,92 C180,62 320,112 540,88 C760,62 900,122 1110,108 C1260,98 1360,68 1440,82 L1440,130 L0,130 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05 · SYSTEM
+    ============================================================ -->
+    <section class="system" id="system" data-nav="dark" aria-labelledby="system-title">
+      <div class="system-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="system-head">
+          <div>
+            <p class="section-kicker section-kicker--light" data-reveal><span class="k-dot"></span>How it works</p>
+            <h2 class="section-title" id="system-title" data-reveal style="--d:.06s">From probe to pump,<br>in one clear loop.</h2>
+          </div>
+          <p class="lead lead--light" data-reveal style="--d:.12s">Five steps run continuously in the background. The farmer only sees the last one: what to do next.</p>
+        </div>
+
+        <div class="flow" id="flow">
+          <div class="flow-track" aria-hidden="true">
+            <span class="flow-line"></span>
+            <span class="flow-fill"></span>
+            <span class="flow-drop"></span>
+          </div>
+          <ol class="flow-steps">
+            <li class="flow-step" data-reveal>
+              <span class="step-node" aria-hidden="true">
+                <svg viewBox="0 0 28 28"><path d="M14 4.5c3.6 4.5 5.8 7.3 5.8 10.3a5.8 5.8 0 0 1-11.6 0c0-3 2.2-5.8 5.8-10.3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 21.5c2 1.4 4 2 6 2s4-.6 6-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="step-num">01</span>
+              <h3>Sense</h3>
+              <p>Probes in the root zone and water line sample moisture, salinity and temperature.</p>
+              <div class="step-chips"><span>SEN0193</span><span>SEN0244</span><span>DS18B20</span></div>
+            </li>
+            <li class="flow-step" data-reveal style="--d:.08s">
+              <span class="step-node" aria-hidden="true">
+                <svg viewBox="0 0 28 28"><rect x="7" y="7" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="10.5" y="10.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5v3.5M17 3.5v3.5M11 21v3.5M17 21v3.5M3.5 11H7M3.5 17H7M21 11h3.5M21 17h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="step-num">02</span>
+              <h3>Transmit</h3>
+              <p>The ESP32 reads analog and digital signals, pairs temperature with TDS, and sends readings over Wi-Fi.</p>
+              <div class="step-chips"><span>ESP32</span><span>12-bit ADC</span><span>Wi-Fi</span></div>
+            </li>
+            <li class="flow-step" data-reveal style="--d:.16s">
+              <span class="step-node" aria-hidden="true">
+                <svg viewBox="0 0 28 28"><ellipse cx="14" cy="7.5" rx="8" ry="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 7.5v6.5c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V7.5M6 14v6.5c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="step-num">03</span>
+              <h3>Store</h3>
+              <p>A backend receives every reading, checks thresholds, and saves live and historical values in a database.</p>
+              <div class="step-chips"><span>Backend</span><span>Database</span><span>History</span></div>
+            </li>
+            <li class="flow-step" data-reveal style="--d:.24s">
+              <span class="step-node" aria-hidden="true">
+                <svg viewBox="0 0 28 28"><path d="M4.5 20.5h19M6.5 17l4.5-5 4 3 6.5-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.5" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span class="step-num">04</span>
+              <h3>Advise</h3>
+              <p>Rule-based logic compares moisture and temperature-corrected salinity with your thresholds, then raises alerts or a clear action.</p>
+              <div class="step-chips"><span>Thresholds</span><span>Alerts</span><span>Advisory</span></div>
+            </li>
+            <li class="flow-step" data-reveal style="--d:.32s">
+              <span class="step-node" aria-hidden="true">
+                <svg viewBox="0 0 28 28"><path d="M14 4.5c3.6 4.5 5.8 7.3 5.8 10.3a5.8 5.8 0 0 1-11.6 0c0-3 2.2-5.8 5.8-10.3Z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 10v11M10.5 16.5L14 20l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="step-num">05</span>
+              <h3>Act</h3>
+              <p>The dashboard shows the decision. If it says irrigate, the relay switches the pump on. If salinity is high, the pump stays off.</p>
+              <div class="step-chips"><span>Dashboard</span><span>Relay</span><span>Pump</span></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="system-strip" data-reveal>
+          <div><span class="strip-label">Building now</span><strong>DS18B20 temperature logging</strong></div>
+          <div><span class="strip-label">Adding next</span><strong>SEN0193 moisture + SEN0244 TDS</strong></div>
+          <div><span class="strip-label">Then</span><strong>Salinity-aware irrigation advisory</strong></div>
+        </div>
+      </div>
+
+      <div class="dune dune--bottom" style="--dune-color: var(--sand)" aria-hidden="true">
+        <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+          <path class="dune-back" d="M0,64 C210,116 350,26 590,46 C840,68 950,124 1160,96 C1300,78 1370,52 1440,64 L1440,130 L0,130 Z"/>
+          <path class="dune-front" d="M0,90 C180,60 320,112 540,86 C760,60 900,122 1110,108 C1260,96 1360,66 1440,80 L1440,130 L0,130 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06 · ROADMAP
+    ============================================================ -->
+    <section class="roadmap" id="roadmap" data-nav="light" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="roadmap-head">
+          <div>
+            <p class="section-kicker" data-reveal><span class="k-dot"></span>Development path</p>
+            <h2 class="section-title" id="roadmap-title" data-reveal style="--d:.06s">Built in stages,<br>tested in the field.</h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.12s">We start with the sensor we already have and grow the system as hardware and field access arrive. Each stage should ship something a farmer can actually use.</p>
+        </div>
+
+        <div class="roadmap-list" id="roadmapList">
+          <div class="roadmap-rail" aria-hidden="true"><span></span></div>
+
+          <article class="phase is-now" data-reveal>
+            <span class="phase-marker" aria-hidden="true"><i></i></span>
+            <div class="phase-meta"><span class="phase-num">01</span><span class="phase-status phase-status--now">In progress</span></div>
+            <div class="phase-main">
+              <h3>Temperature logging prototype</h3>
+              <p>DS18B20 on the ESP32, Wi-Fi telemetry into the backend, temperature history in the dashboard, and alerts when readings cross a threshold.</p>
+              <ul class="phase-tags"><li>ESP32 firmware</li><li>Backend + database</li><li>Live temperature dashboard</li></ul>
+            </div>
+          </article>
+
+          <article class="phase" data-reveal>
+            <span class="phase-marker" aria-hidden="true"><i></i></span>
+            <div class="phase-meta"><span class="phase-num">02</span><span class="phase-status">Next</span></div>
+            <div class="phase-main">
+              <h3>Root-zone sensing comes online</h3>
+              <p>Add the SEN0193 capacitive moisture sensor and the SEN0244 TDS probe. Calibrate each moisture fork between dry air and water, then place it at root depth.</p>
+              <ul class="phase-tags"><li>Two-point moisture calibration</li><li>TDS probe + signal board</li><li>Combined live dashboard</li></ul>
+            </div>
+          </article>
+
+          <article class="phase" data-reveal>
+            <span class="phase-marker" aria-hidden="true"><i></i></span>
+            <div class="phase-meta"><span class="phase-num">03</span><span class="phase-status">Planned</span></div>
+            <div class="phase-main">
+              <h3>Salinity-aware irrigation advisory</h3>
+              <p>Temperature-compensate every TDS reading, apply clear moisture and salinity thresholds, and turn them into three plain actions: irrigate, monitor, or hold.</p>
+              <ul class="phase-tags"><li>Threshold logic</li><li>Hold / irrigate guidance</li><li>Alert history</li></ul>
+            </div>
+          </article>
+
+          <article class="phase" data-reveal>
+            <span class="phase-marker" aria-hidden="true"><i></i></span>
+            <div class="phase-meta"><span class="phase-num">04</span><span class="phase-status">Vision</span></div>
+            <div class="phase-main">
+              <h3>Field pilot in Al Dhafra</h3>
+              <p>Test the system with local growers, compare its advice against what the soil and crop actually do, and tune thresholds per crop, soil and water source.</p>
+              <ul class="phase-tags"><li>Grower testing</li><li>Threshold tuning</li><li>Scalable deployment</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="dune dune--bottom" style="--dune-color: var(--ink)" aria-hidden="true">
+        <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+          <path class="dune-back" d="M0,66 C210,116 350,28 590,48 C840,70 950,124 1160,98 C1300,80 1370,54 1440,66 L1440,130 L0,130 Z"/>
+          <path class="dune-front" d="M0,92 C180,62 320,112 540,88 C760,62 900,122 1110,108 C1260,98 1360,68 1440,82 L1440,130 L0,130 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         07 · CLOSING
+    ============================================================ -->
+    <section class="closing" id="closing" data-nav="dark" aria-labelledby="closing-title">
+      <div class="closing-bg" aria-hidden="true">
+        <div class="closing-glow closing-glow--a"></div>
+        <div class="closing-glow closing-glow--b"></div>
+        <div class="closing-rings">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="closing-grain"></div>
+      </div>
+
+      <div class="container closing-inner">
+        <p class="closing-ar" lang="ar" dir="rtl" data-reveal>غيث الظفرة</p>
+        <h2 class="closing-title" id="closing-title" data-reveal style="--d:.06s">Every drop deserves<br>a next step<span class="drop-period drop-period--lg" aria-hidden="true"></span></h2>
+        <p class="closing-lead" data-reveal style="--d:.12s">Ghayth Al Dhafra turns root-zone readings into practical irrigation decisions: when to water, when to wait, and when salinity means holding back.</p>
+        <div class="closing-actions" data-reveal style="--d:.18s">
+          <a class="btn btn-primary magnetic" href="#dashboard">
+            <span>Open the live dashboard</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn-text btn-text--light" href="#sensors"><span>Revisit the sensors</span></a>
+        </div>
+
+        <footer class="footer">
+          <div class="footer-brand">
+            <svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="18.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="86 30" transform="rotate(-62 22 22)"/>
+              <path d="M22 11.6c4.7 5.9 7.6 9.6 7.6 13.6a7.6 7.6 0 0 1-15.2 0c0-4 2.9-7.7 7.6-13.6Z" fill="currentColor"/>
+            </svg>
+            <div><strong>Ghayth Al Dhafra</strong><span>Smart Agricultural Monitoring System</span></div>
+          </div>
+          <p class="footer-meta">Al Dhafra, Abu Dhabi · Prototype 2026</p>
+          <p class="footer-note">Readings and thresholds on this page are illustrative. Sensor photography: DFRobot. Landscape and soil photography: Pexels.</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
