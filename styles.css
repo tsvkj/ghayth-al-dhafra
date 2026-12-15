@@ -1745,6 +1745,7 @@ body.menu-open .site-header {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(14px, 1.6vw, 22px);
+  perspective: 1500px;
 }
 
 .study {
@@ -1754,6 +1755,7 @@ body.menu-open .site-header {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  transform-origin: 50% 100%;
   padding: clamp(20px, 2.1vw, 28px) clamp(18px, 1.9vw, 26px) clamp(18px, 1.8vw, 24px);
   border: 1px solid rgba(245, 242, 233, 0.11);
   border-radius: 22px;
@@ -1843,6 +1845,7 @@ body.menu-open .site-header {
 }
 
 .study-gap {
+  position: relative;
   margin-top: auto;
   padding: 13px 15px 14px;
   border: 1px solid rgba(255, 157, 126, 0.17);
@@ -1851,6 +1854,7 @@ body.menu-open .site-header {
   color: rgba(245, 242, 233, 0.76);
   font-size: 13px;
   line-height: 1.62;
+  overflow: hidden;
 }
 
 .study-gap span {
@@ -1890,6 +1894,96 @@ body.menu-open .site-header {
 
 .study-link:hover svg {
   transform: translate(2px, -2px);
+}
+
+/* Study reveal choreography — each card tilts up out of focus, its accent
+   bar draws across the top, then the contents cascade in one by one.
+   --rd is set per row by app.js; --sd is the per-child stagger step. */
+
+.study::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--study-accent) 0%, color-mix(in srgb, var(--study-accent) 32%, transparent) 48%, transparent 92%);
+  transform-origin: 0 50%;
+  transition: transform 1.15s var(--ease-out) calc(var(--rd, 0s) + 0.18s);
+  pointer-events: none;
+}
+
+.js .study[data-study-reveal]:not(.is-in)::before {
+  transform: scaleX(0);
+}
+
+.study-gap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 157, 126, 0.2) 50%, transparent 70%);
+  transform: translateX(-115%);
+  pointer-events: none;
+}
+
+.js .study[data-study-reveal].is-in .study-gap::after {
+  animation: study-gap-sweep 1.25s var(--ease-soft) calc(var(--rd, 0s) + 0.9s) both;
+}
+
+.js .study[data-study-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 62px, 0) scale(0.935) rotateX(8deg);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.js .study[data-study-reveal].is-in {
+  animation: study-card-in 0.95s var(--ease-out) var(--rd, 0s) backwards;
+}
+
+.js .study[data-study-reveal] > * {
+  transition:
+    opacity 0.65s var(--ease-soft),
+    transform 0.75s var(--ease-out),
+    color 0.25s ease;
+}
+
+.js .study[data-study-reveal]:not(.is-in) > * {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.js .study[data-study-reveal].is-in > * {
+  transition-delay:
+    calc(var(--rd, 0s) + var(--sd, 0.22s)),
+    calc(var(--rd, 0s) + var(--sd, 0.22s)),
+    0s;
+}
+
+.js .study[data-study-reveal] > *:nth-child(1) { --sd: 0.22s; }
+.js .study[data-study-reveal] > *:nth-child(2) { --sd: 0.3s; }
+.js .study[data-study-reveal] > *:nth-child(3) { --sd: 0.38s; }
+.js .study[data-study-reveal] > *:nth-child(4) { --sd: 0.46s; }
+.js .study[data-study-reveal] > *:nth-child(5) { --sd: 0.56s; }
+.js .study[data-study-reveal] > *:nth-child(6) { --sd: 0.65s; }
+
+@keyframes study-card-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 66px, 0) scale(0.93) rotateX(9deg);
+    filter: blur(11px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes study-gap-sweep {
+  from { transform: translateX(-115%); }
+  to { transform: translateX(115%); }
 }
 
 .gap-bridge {
@@ -5236,6 +5330,17 @@ body.menu-open .site-header {
 
   .js .mark-underline::after {
     transform: scaleX(1) !important;
+  }
+
+  .js .study[data-study-reveal]:not(.is-in) {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .js .study[data-study-reveal] > * {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .hero-copy,

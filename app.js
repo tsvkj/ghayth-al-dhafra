@@ -235,6 +235,26 @@
     revealEls.forEach((el) => el.classList.add('is-in'));
   }
 
+  /* Study cards: each card plays a staged entrance when it scrolls into
+     view; cards arriving together are staggered in reading order. */
+  const studyEls = $$('[data-study-reveal]');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const studyIO = new IntersectionObserver((entries) => {
+      const incoming = entries
+        .filter((entry) => entry.isIntersecting)
+        .map((entry) => entry.target)
+        .sort((a, b) => studyEls.indexOf(a) - studyEls.indexOf(b));
+      incoming.forEach((el, i) => {
+        el.style.setProperty('--rd', (i * 0.09).toFixed(2) + 's');
+        el.classList.add('is-in');
+        studyIO.unobserve(el);
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -9% 0px' });
+    studyEls.forEach((el) => studyIO.observe(el));
+  } else {
+    studyEls.forEach((el) => el.classList.add('is-in'));
+  }
+
   /* ------------------------------------------------------------------------
      Scroll-linked chrome: progress rail, adaptive header, dunes, hero fade
      ------------------------------------------------------------------------ */
