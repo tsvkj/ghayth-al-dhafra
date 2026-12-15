@@ -41,6 +41,7 @@ dashboard is a front-end model of the advisory logic.
 | **Live advisory demo** | A working simulator: three sliders, four scenarios, live metric cards with sparklines, a 12-hour moisture trend, and an irrigation advisory that explains itself. |
 | **How it works** | The five-step loop — Sense → Transmit → Store → Advise → Act — with a scroll-filled rail and a "building now / next / then" strip. |
 | **Roadmap** | Staged development path starting from the one sensor the prototype already has. |
+| **Status & testing** | What works today (wired ESP32 + DS18B20, salinity-first advisory demo, dashboard working model), what is still in delivery and how the full loop will run, plus the two testers and three lessons from testing. |
 | **Closing** | Brand sign-off and footer. |
 
 A slim reading rail on the right tracks scroll progress for the whole page.
@@ -71,6 +72,61 @@ Presets: Balanced (38 % / 719 ppm / 33 °C), Dry spell (22 / 700 / 36), Salty wa
 
 > Thresholds are illustrative demo values that would be tuned per crop, soil and water
 > source. The page says so next to the controls. Nothing on the dashboard is live field data.
+
+---
+
+## Build status — 15 December 2026
+
+The **Status & testing** section on the page answers the submission question *"What works and
+who tested it"*.
+
+**Working today**
+
+- **Hardware:** ESP32 + waterproof DS18B20 temperature probe wired on the breadboard (GPIO4,
+  4.7 kΩ pull-up) — the first roadmap stage, temperature logging.
+- **Advisory logic:** the live demo executes the salinity-first rule on simulated readings —
+  `TDS₂₅ = TDS / (1 + 0.02 × (T − 25))`, then Hold above 800 ppm (pump blocked), Irrigate
+  below 30 % moisture, Monitor up to 60 %, Rest above.
+- **Dashboard:** readings, rolling trend, status banner, four presets and threshold labels —
+  front-end working model, no backend yet.
+
+**In delivery (late):** SEN0193 soil-moisture probe, SEN0244 TDS probe, relay + mini pump.
+They were ordered but did not arrive in time for the 15 December checkpoint, so the demo runs
+on simulated inputs. Once they land, the ESP32 will read all three sensors, decide on-device
+(so it keeps working if Wi-Fi drops), switch the pump only when the soil is dry and the water
+is safe, and post JSON readings to the backend for the dashboard.
+
+**Testers (roles only):** Dashboard developer (CS student) and Firmware lead (engineer).
+
+**What we learned:** salinity-first was the "aha" (dry soil + 821 ppm → hold); temperature
+correction kept readings consistent in cool and warm water; plain actions (Irrigate, Monitor,
+Rest, Hold) beat raw numbers and thresholds must be labelled illustrative/tunable; testers
+wanted live readings, not only a simulation. Only the team has tried it so far — grower
+testing in Al Dhafra is next.
+
+### Submission answer (form field: "What works and who tested it")
+
+> What works today (15 Dec): the salinity-first advisory logic runs live on our website. Move
+> the sliders in the demo and the rule executes for real: TDS is normalised to 25 °C
+> (TDS₂₅ = TDS / (1 + 0.02 × (T − 25))), salinity is checked before moisture, and the output
+> is one action — Hold above 800 ppm (pump blocked), otherwise Irrigate below 30 % moisture,
+> Monitor up to 60 %, or Rest, with a rolling trend and status banner. On hardware, the ESP32
+> and DS18B20 temperature probe are wired on the breadboard and logging temperature. Some
+> parts are ordered and in delivery; they did not arrive in time for this checkpoint, so the
+> SEN0193 moisture probe, SEN0244 TDS probe, relay and mini pump are simulated until they
+> land. Once here, the ESP32 will read all three sensors, decide on-device (so it keeps
+> working if Wi-Fi drops), switch the pump only when soil is dry and water is safe, and post
+> JSON readings to the backend for the dashboard.
+>
+> Who tested it: our Dashboard developer (CS student) tried the demo across all scenarios,
+> and our Firmware lead (engineer) wired the controller and tried the scenarios against it.
+> What we learned: (1) Salinity-first was the "aha" — in the salty-water case (dry at 27 %,
+> 821 ppm) testers expected the pump to run and immediately saw why salinity must override
+> it; temperature correction kept readings consistent in cool and warm water. (2) Plain
+> actions beat raw numbers, so we reduced three readings to Irrigate / Monitor / Rest / Hold
+> and label thresholds as illustrative and tunable. (3) They asked for live readings, not
+> just a simulation — hence the clear "working model" label and our priority to wire the
+> in-delivery probes. Only the team has tried it so far; grower testing in Al Dhafra is next.
 
 ---
 

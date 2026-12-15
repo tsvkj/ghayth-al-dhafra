@@ -65,6 +65,7 @@
       <a href="#dashboard"><span>Live advisory demo</span><small>04</small></a>
       <a href="#system"><span>How it works</span><small>05</small></a>
       <a href="#roadmap"><span>Roadmap</span><small>06</small></a>
+      <a href="#status"><span>Status &amp; testing</span><small>07</small></a>
     </nav>
     <p class="mobile-menu-foot" lang="ar" dir="rtl">نقرأ الحقل، لنحفظ كل قطرة.</p>
   </div>
@@ -913,7 +914,220 @@
     </section>
 
     <!-- ============================================================
-         08 · CLOSING
+         08 · STATUS — WHAT WORKS TODAY & WHO TESTED IT
+    ============================================================ -->
+    <section class="status" id="status" data-nav="dark" aria-labelledby="status-title">
+      <div class="status-glow status-glow--spring" aria-hidden="true"></div>
+      <div class="status-glow status-glow--gold" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="status-head">
+          <div>
+            <p class="section-kicker section-kicker--light" data-reveal><span class="k-dot"></span>Build status · 15 December 2026</p>
+            <h2 class="section-title" id="status-title" data-reveal style="--d:.06s">What works today.<br>And <span class="mark-underline">who tested it</span>.</h2>
+          </div>
+          <p class="lead lead--light" data-reveal style="--d:.12s">No mock-up claims. The controller is wired, the advisory logic already runs in this page, and the missing parts are on order. Here is what is real right now, how the full loop will run once they land, and what our first testers told us.</p>
+        </div>
+
+        <!-- A · Working now -->
+        <div class="status-block-head" data-reveal>
+          <div>
+            <p class="status-block-kicker status-block-kicker--aqua"><span>01</span>Working right now</p>
+            <h3 class="status-block-title">Wired, running, and honest about the rest</h3>
+          </div>
+          <p class="status-block-note">Three things you can check on this page or on the bench today.</p>
+        </div>
+
+        <div class="now-grid">
+          <article class="now-card" data-reveal style="--now-accent: var(--spring)">
+            <div class="now-top">
+              <span class="now-pill"><i aria-hidden="true"></i>Hardware · wired</span>
+              <span class="now-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28"><rect x="8" y="8" width="12" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11 8V4.8M14 8V4.8M17 8V4.8M11 23.2V20M14 23.2V20M17 23.2V20M8 11H4.8M8 14H4.8M8 17H4.8M23.2 11H20M23.2 14H20M23.2 17H20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="14" cy="14" r="2" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <h4>ESP32 + DS18B20 temperature logging</h4>
+            <p>The ESP32 board and the waterproof DS18B20 probe are wired on the breadboard — data on GPIO4 with a 4.7&nbsp;kΩ pull-up. Temperature is the first reading the prototype logs: the opening stage of our roadmap, already off the sketchpad.</p>
+            <ul class="now-tags">
+              <li>ESP32 on Wi-Fi</li>
+              <li>DS18B20 · ±0.5&nbsp;°C</li>
+              <li>Waterproof probe</li>
+            </ul>
+          </article>
+
+          <article class="now-card" data-reveal style="--d:.07s; --now-accent: var(--spring-soft)">
+            <div class="now-top">
+              <span class="now-pill"><i aria-hidden="true"></i>Logic · running now</span>
+              <span class="now-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28"><path d="M14 3.8l8 3.2v6c0 4.7-3.3 7.7-8 9.2-4.7-1.5-8-4.5-8-9.2V7l8-3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 9.2c1.8 2.3 2.9 3.6 2.9 5.1a2.9 2.9 0 0 1-5.8 0c0-1.5 1.1-2.8 2.9-5.1Z" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <h4>Salinity-first advisory core</h4>
+            <p>The <a class="now-link" href="#dashboard">live demo on this page</a> is not a picture. Move a slider and the rule runs: TDS is normalised to 25&nbsp;°C, salinity is checked before moisture, and the result is one clear action — hold, irrigate, monitor or rest. Until the probes land it runs on simulated readings.</p>
+            <ul class="now-tags">
+              <li>TDS₂₅ &gt; 800 ppm → Hold</li>
+              <li>Moisture &lt; 30&nbsp;% → Irrigate</li>
+              <li>Pump guard</li>
+            </ul>
+          </article>
+
+          <article class="now-card" data-reveal style="--d:.14s; --now-accent: var(--gold-soft)">
+            <div class="now-top">
+              <span class="now-pill"><i aria-hidden="true"></i>Dashboard · working model</span>
+              <span class="now-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28"><path d="M5 22.5h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.5 18l5-5.2 3.8 3 6.2-7.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.5" cy="8.5" r="1.9" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <h4>Live readings, trend and alerts</h4>
+            <p>Three readings update together with a rolling trend line, a status banner, four scenario presets and the thresholds in use. It is clearly labelled a working model — there is no backend yet; the same screen will take logged readings once the hardware lands.</p>
+            <ul class="now-tags">
+              <li>Live sliders + presets</li>
+              <li>12-hour trend</li>
+              <li>Alert banner</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- B · In delivery + expected loop -->
+        <div class="status-block-head status-block-head--gap" data-reveal>
+          <div>
+            <p class="status-block-kicker status-block-kicker--gold"><span>02</span>In delivery &amp; what comes next</p>
+            <h3 class="status-block-title">The missing parts are on order — and late</h3>
+          </div>
+          <p class="status-block-note">Ordered and in delivery, but they did not arrive in time for today's 15 December checkpoint.</p>
+        </div>
+
+        <div class="status-split">
+          <article class="delivery-card" data-reveal>
+            <span class="delivery-badge"><span class="delivery-badge-dot" aria-hidden="true"></span>Ordered · in delivery · delayed</span>
+            <h4>Some parts have not arrived on time</h4>
+            <p>Our biggest risk was delivery, and it landed: the sensors and pump output we still need are in transit. They missed today's checkpoint, so the prototype shows exactly what is real — wired temperature hardware and a working advisory model — and we wire the probes the day they arrive.</p>
+            <div class="delivery-parts">
+              <div class="delivery-part">
+                <span class="delivery-part-name">SEN0193 · soil moisture</span>
+                <span class="delivery-part-desc">Capacitive probe for the root zone</span>
+                <span class="delivery-state">In delivery</span>
+              </div>
+              <div class="delivery-part">
+                <span class="delivery-part-name">SEN0244 · TDS probe</span>
+                <span class="delivery-part-desc">Dissolved salts in the irrigation water</span>
+                <span class="delivery-state">In delivery</span>
+              </div>
+              <div class="delivery-part">
+                <span class="delivery-part-name">Relay + mini pump</span>
+                <span class="delivery-part-desc">The output that turns water on — or holds it back</span>
+                <span class="delivery-state">In delivery</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="loop-card" data-reveal style="--d:.08s">
+            <h4 class="loop-title">How the full loop will work when they land</h4>
+            <ol class="loop-steps">
+              <li>
+                <span class="loop-num" aria-hidden="true">1</span>
+                <div>
+                  <p class="loop-step-title">Sense</p>
+                  <p>SEN0193 in the root zone; the SEN0244 TDS probe and DS18B20 side by side in the tank. Every 10&nbsp;s the ESP32 reads each sensor 20–30 times and averages.</p>
+                </div>
+              </li>
+              <li>
+                <span class="loop-num" aria-hidden="true">2</span>
+                <div>
+                  <p class="loop-step-title">Decide on the ESP32 itself</p>
+                  <p>TDS is corrected to 25&nbsp;°C, then salinity is checked before moisture. Water only when the soil is dry <em>and</em> the water is safe; a cooldown and runtime cap protect the pump — and the decision keeps running if Wi-Fi drops.</p>
+                </div>
+              </li>
+              <li>
+                <span class="loop-num" aria-hidden="true">3</span>
+                <div>
+                  <p class="loop-step-title">Act or hold</p>
+                  <p>The relay switches the mini pump, a scaled stand-in for the farm's own valve. Dry soil with salty water means the pump stays off and an alert is raised.</p>
+                </div>
+              </li>
+              <li>
+                <span class="loop-num" aria-hidden="true">4</span>
+                <div>
+                  <p class="loop-step-title">Log</p>
+                  <p>Each reading posts as JSON — timestamp, moisture, TDS, temperature, pump state, status — to the backend and database, feeding the dashboard's live values, history and alert banner.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- C · Testers & learnings -->
+        <div class="status-block-head status-block-head--gap" data-reveal>
+          <div>
+            <p class="status-block-kicker"><span>03</span>Who tried it &amp; what we learned</p>
+            <h3 class="status-block-title">Two testers, three lessons</h3>
+          </div>
+          <p class="status-block-note">Roles only, as the submission asks — no full names needed.</p>
+        </div>
+
+        <div class="testers">
+          <article class="tester" data-reveal>
+            <span class="tester-avatar" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/><circle cx="20" cy="16" r="5.2" fill="currentColor" opacity=".85"/><path d="M10.5 31c1.6-5 5.2-7.4 9.5-7.4s7.9 2.4 9.5 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <span class="tester-role">Tester 01</span>
+              <h4>Dashboard developer</h4>
+              <p>CS student · tried the live advisory demo across all scenarios, including the salty-water hold.</p>
+            </div>
+          </article>
+          <article class="tester" data-reveal style="--d:.07s">
+            <span class="tester-avatar" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/><circle cx="20" cy="16" r="5.2" fill="currentColor" opacity=".85"/><path d="M10.5 31c1.6-5 5.2-7.4 9.5-7.4s7.9 2.4 9.5 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <span class="tester-role">Tester 02</span>
+              <h4>Firmware lead</h4>
+              <p>Engineer · wired the ESP32 + DS18B20 controller and tried the scenarios against it.</p>
+            </div>
+          </article>
+        </div>
+
+        <ol class="learned">
+          <li class="lesson" data-reveal>
+            <div class="lesson-top">
+              <span class="lesson-num">01</span>
+              <svg class="lesson-quote" viewBox="0 0 28 28" aria-hidden="true"><path d="M5.5 15.4c0-3.6 2-6.2 5.6-7.6l1 1.9c-2 .9-3.1 2.2-3.2 4h3.1v6.3H5.5v-4.6Zm10 0c0-3.6 2-6.2 5.6-7.6l1 1.9c-2 .9-3.1 2.2-3.2 4h3.1v6.3h-6.5v-4.6Z" fill="currentColor"/></svg>
+            </div>
+            <h4>Salinity-first was the “aha”</h4>
+            <p>In the salty-water case — soil dry at 27&nbsp;%, water at 821&nbsp;ppm — testers expected the pump to run, because dry soil usually means water. Seeing salinity override it made the point at once. Correcting TDS to 25&nbsp;°C also kept readings consistent between cool and warm water.</p>
+          </li>
+          <li class="lesson" data-reveal style="--d:.07s">
+            <div class="lesson-top">
+              <span class="lesson-num">02</span>
+              <svg class="lesson-quote" viewBox="0 0 28 28" aria-hidden="true"><path d="M5.5 15.4c0-3.6 2-6.2 5.6-7.6l1 1.9c-2 .9-3.1 2.2-3.2 4h3.1v6.3H5.5v-4.6Zm10 0c0-3.6 2-6.2 5.6-7.6l1 1.9c-2 .9-3.1 2.2-3.2 4h3.1v6.3h-6.5v-4.6Z" fill="currentColor"/></svg>
+            </div>
+            <h4>Plain actions beat raw numbers</h4>
+            <p>Feedback pushed us from three raw readings toward four plain actions — irrigate, monitor, rest, hold — and to state on the page that thresholds are illustrative and tunable, not fixed facts.</p>
+          </li>
+          <li class="lesson" data-reveal style="--d:.14s">
+            <div class="lesson-top">
+              <span class="lesson-num">03</span>
+              <svg class="lesson-quote" viewBox="0 0 28 28" aria-hidden="true"><path d="M5.5 15.4c0-3.6 2-6.2 5.6-7.6l1 1.9c-2 .9-3.1 2.2-3.2 4h3.1v6.3H5.5v-4.6Zm10 0c0-3.6 2-6.2 5.6-7.6l1 1.9c-2 .9-3.1 2.2-3.2 4h3.1v6.3h-6.5v-4.6Z" fill="currentColor"/></svg>
+            </div>
+            <h4>They asked for live readings</h4>
+            <p>The logic convinced, but the first question was whether real hardware was behind it. That is why the demo is labelled a working model — and why the probes in delivery are the next thing we wire.</p>
+          </li>
+        </ol>
+
+        <p class="status-foot" data-reveal><span class="status-foot-dot" aria-hidden="true"></span><span>So far only the team has tried the working core. Grower testing in Al Dhafra is the next milestone, once the probes are wired.</span></p>
+
+        <p class="status-cta" data-reveal>
+          <a class="btn-text btn-text--light" href="#dashboard">
+            <span>Try the working core — open the live advisory demo</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         09 · CLOSING
     ============================================================ -->
     <section class="closing" id="closing" data-nav="dark" aria-labelledby="closing-title">
       <div class="closing-bg" aria-hidden="true">
